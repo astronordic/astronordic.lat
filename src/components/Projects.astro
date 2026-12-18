@@ -1,0 +1,276 @@
+---
+import { projects } from "../data/projects";
+import Mini from "./Mini.astro";
+import Constellation from "./Constellation.astro";
+
+const host = (url: string) => new URL(url).host;
+---
+
+<section class="work" id="projetos" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="work-title" class="cond title">Produtos que eu fundei</h2>
+        <p class="intro">Seis produtos, um grupo. Escolha uma estrela para ir direto ao produto.</p>
+      </div>
+      <Constellation />
+    </div>
+
+    <div class="grid">
+      <ol class="list" data-list>
+        {
+          projects.map((p, i) => (
+            <li class:list={["item", { on: i === 0 }]} data-i={i} id={`p-${p.id}`}>
+              <h3 class="cond name">{p.name}</h3>
+              <p class="sum">{p.summary}</p>
+              <p class="tags mono">
+                {p.tags.map((t) => (
+                  <span>{t}</span>
+                ))}
+              </p>
+              <div class="inline" aria-hidden="true">
+                <Mini id={p.id} />
+              </div>
+              <a class="open t-learn" href={p.url} target="_blank" rel="noopener">
+                Abrir {host(p.url)}
+                <span class="t-learn-chevron" aria-hidden="true"
+                  ><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    ><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"></path><path
+                      class="t-learn-arm t-learn-arm-bot"
+                      d="M10 8L6 12"></path></svg
+                  ></span
+                >
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="stage" aria-hidden="true">
+        <div class="win">
+          <div class="bar mono">
+            <span class="url" data-url>{host(projects[0].url)}</span>
+            <span data-count>1 de {projects.length}</span>
+          </div>
+          <div class="screens">
+            {
+              projects.map((p, i) => (
+                <div class:list={["scr", { on: i === 0 }]} data-scr={i} data-host={host(p.url)}>
+                  <Mini id={p.id} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-block: clamp(5rem, 10vw, 9rem) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 8vw, 8rem);
+  }
+
+  .intro {
+    max-width: 30ch;
+    margin-top: 1.25rem;
+    color: var(--gray);
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 960px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    min-height: 78vh;
+    padding-block: 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--gray-2);
+    transition: color 300ms ease;
+  }
+
+  .item.on {
+    color: var(--white);
+  }
+
+  .name {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .sum {
+    max-width: 36ch;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.4;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tags span {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+  }
+
+  .open {
+    justify-self: start;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+
+  .inline {
+    display: none;
+  }
+
+  /* Sticky product window: 440x320 mock-ups shown at 1.25x. */
+  .stage {
+    position: relative;
+  }
+
+  .win {
+    --k: 1.25;
+    position: sticky;
+    top: calc(50vh - (320px * var(--k) + 2.5rem) / 2 + 2rem);
+    width: calc(440px * var(--k));
+    margin-top: 3rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #0b0b0b;
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--gray);
+  }
+
+  .url {
+    color: var(--white);
+  }
+
+  .screens {
+    position: relative;
+    height: calc(320px * var(--k));
+  }
+
+  .scr {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 320px;
+    transform-origin: 0 0;
+    transform: scale(var(--k)) translateY(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 350ms ease,
+      transform 450ms var(--ease),
+      visibility 0s 350ms;
+  }
+
+  .scr.on {
+    transform: scale(var(--k));
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 350ms ease,
+      transform 450ms var(--ease);
+  }
+
+  @media (max-width: 1240px) {
+    .win {
+      --k: 1;
+    }
+  }
+
+  /* Phones and tablets: no sticky window, each product carries its own screen. */
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      display: none;
+    }
+
+    .item {
+      min-height: 0;
+      color: var(--white);
+    }
+
+    .inline {
+      display: block;
+      width: min(100%, 440px);
+      height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0b0b0b;
+      overflow: hidden;
+    }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>("[data-list]");
+  if (list) {
+    const items = [...list.querySelectorAll<HTMLElement>("li[data-i]")];
+    const screens = [...document.querySelectorAll<HTMLElement>("[data-scr]")];
+    const url = document.querySelector<HTMLElement>("[data-url]")!;
+    const count = document.querySelector<HTMLElement>("[data-count]")!;
+
+    const show = (i: number) => {
+      items.forEach((el, k) => el.classList.toggle("on", k === i));
+      screens.forEach((el, k) => el.classList.toggle("on", k === i));
+      url.textContent = screens[i].dataset.host!;
+      count.textContent = `${i + 1} de ${items.length}`;
+    };
+
+    // The item crossing the middle of the viewport owns the window.
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && show(Number((e.target as HTMLElement).dataset.i))),
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>

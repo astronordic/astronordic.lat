@@ -1,0 +1,192 @@
+---
+// The custody cycle most of my products run. A star travels the track while the section is on screen.
+const steps = [
+  { word: "Pix retido", note: "O comprador paga. O dinheiro fica guardado, ninguém mexe." },
+  { word: "Entregue", note: "O vendedor entrega o que vendeu." },
+  { word: "Confirmado", note: "O comprador confirma que recebeu." },
+  { word: "Liberado", note: "Só agora o vendedor recebe." },
+];
+---
+
+<section class="custody" id="custodia" aria-labelledby="custody-title" data-custody>
+  <div class="wrap">
+    <h2 id="custody-title" class="cond title">Como o dinheiro passa</h2>
+    <p class="intro">
+      Trokano, Trustly MM e MenovaPay seguem a mesma regra: quem paga não perde, quem entrega recebe.
+    </p>
+
+    <ol class="track" style={`--n:${steps.length}`}>
+      {
+        steps.map((s, i) => (
+          <li class:list={["step", { on: i === 0 }]} data-step>
+            <span class="dot" aria-hidden="true" />
+            <span class="num mono">{i + 1}</span>
+            <b>{s.word}</b>
+            <span class="note">{s.note}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .custody {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .title {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .intro {
+    max-width: 44ch;
+    margin-top: 1.25rem;
+    color: var(--gray);
+    font-size: 1.1rem;
+  }
+
+  .track {
+    --step: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .track::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    right: 0;
+    top: 0.45rem;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* The comet runs along the rail up to the active step. */
+  .track::after {
+    content: "";
+    position: absolute;
+    top: calc(0.45rem - 1px);
+    left: 0.45rem;
+    /* Dots sit at column starts: k * (width + gap) / n. */
+    width: calc(var(--step) * (100% + 2rem) / var(--n));
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(to right, transparent, var(--white));
+    transition: width 900ms var(--ease);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    color: var(--gray-2);
+    transition: color 400ms ease;
+  }
+
+  .dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--black);
+    transition:
+      background-color 400ms ease,
+      box-shadow 400ms ease;
+  }
+
+  .step.on {
+    color: var(--white);
+  }
+
+  .step.on .dot {
+    background: var(--white);
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.12);
+  }
+
+  .num {
+    color: var(--gray);
+  }
+
+  b {
+    font-stretch: 62%;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .note {
+    max-width: 24ch;
+    color: inherit;
+    text-wrap: pretty;
+  }
+
+  .step.on .note {
+    color: #cfcfcf;
+  }
+
+  @media (max-width: 820px) {
+    .track {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-left: 2.25rem;
+    }
+
+    .track::before {
+    content: "";
+      left: 0.45rem;
+      top: 0.45rem;
+      bottom: 0;
+      right: auto;
+      width: 1px;
+      height: auto;
+    }
+
+    .track::after {
+      top: 0.45rem;
+      left: calc(0.45rem - 1px);
+      width: 3px;
+      height: calc(var(--step) / var(--n) * 100% + 1px);
+      background: linear-gradient(to bottom, transparent, var(--white));
+      transition-property: height;
+    }
+
+    .dot {
+      position: absolute;
+      left: -2.25rem;
+      top: 0;
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-custody]");
+  if (root) {
+    const track = root.querySelector<HTMLElement>(".track")!;
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    let i = 0,
+      timer = 0;
+    const show = (k: number) => {
+      i = k;
+      steps.forEach((el, n) => el.classList.toggle("on", n <= k));
+      track.style.setProperty("--step", String(k));
+    };
+    // Reduced motion: show the whole cycle at once instead of looping it.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) show(steps.length - 1);
+    else new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (!e.isIntersecting) return;
+      timer = window.setInterval(() => show((i + 1) % steps.length), 2200);
+    }, { threshold: 0.4 }).observe(root);
+  }
+</script>

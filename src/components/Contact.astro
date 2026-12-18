@@ -1,0 +1,112 @@
+---
+import SoftAurora from "./rb/SoftAurora";
+import DiscordIcon from "./DiscordIcon.astro";
+import { DISCORD, GITHUB } from "../data/projects";
+---
+
+<section class="contact" id="contato" aria-labelledby="contact-title">
+  <!-- Northern lights in grey: the "nordic" in the name, kept to black and white. -->
+  <div class="aurora" aria-hidden="true">
+    <SoftAurora
+      client:visible
+      color1="#ffffff"
+      color2="#8c8c8c"
+      spectrum={0}
+      brightness={0.85}
+      speed={0.35}
+      bandHeight={0.62}
+      bandSpread={0.9}
+      tilt={-0.12}
+      enableMouseInteraction={false}
+      clickPulse={false}
+    />
+  </div>
+
+  <div class="wrap inner">
+    <h2 id="contact-title" class="cond title">Tem um produto pra colocar no ar?</h2>
+    <p class="lead">
+      Me chama no Discord. Respondo com o que dá pra fazer, em quanto tempo e o que eu faria primeiro.
+    </p>
+    <div class="actions">
+      <button class="btn" type="button" data-copy={DISCORD}><DiscordIcon /> <span class="t-text-swap">Copiar “{DISCORD}”</span></button>
+      <a class="btn ghost" href={`https://github.com/${GITHUB}`} target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <footer class="wrap end mono">
+    <span>© 2026 astronordic</span>
+    <a href="#inicio">Voltar ao topo</a>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .aurora {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.5;
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent);
+  }
+
+  .inner {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    padding-block: 8rem 4rem;
+    text-align: center;
+  }
+
+  .title {
+    max-width: 18ch;
+    font-size: clamp(3.25rem, 9vw, 8.5rem);
+    text-wrap: balance;
+    text-shadow: 0 2px 40px rgb(0 0 0 / 0.5);
+  }
+
+  .lead {
+    max-width: 40ch;
+    color: #d6d6d6;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .end {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--gray);
+  }
+
+  .end a {
+    text-decoration: none;
+  }
+
+  .end a:hover {
+    color: var(--white);
+  }
+</style>
+
+<script>
+  import { bindCopyButtons } from "../scripts/discord";
+  bindCopyButtons();
+</script>

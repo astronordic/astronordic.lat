@@ -1,0 +1,208 @@
+---
+import Galaxy from "./rb/Galaxy";
+import DecryptedText from "./rb/DecryptedText";
+import DiscordIcon from "./DiscordIcon.astro";
+import { DISCORD } from "../data/projects";
+---
+
+<section class="hero" id="inicio">
+  <!-- The sky turns around a pole star set high in the frame, like a long exposure facing north. -->
+  <div class="sky" aria-hidden="true">
+    <Galaxy
+      client:only="react"
+      focal={[0.5, 0.86]}
+      starSpeed={0.04}
+      speed={0.6}
+      density={1.3}
+      rotationSpeed={0.035}
+      glowIntensity={0.22}
+      twinkleIntensity={0.5}
+      starColors={["#ffffff", "#d9d9d9", "#9a9a9a"]}
+      starSize={0.9}
+      flareIntensity={0.6}
+      mouseRepulsion={false}
+      clickWarp={false}
+      repulsionStrength={0}
+    />
+  </div>
+
+  <div class="pole" aria-hidden="true">
+    <span class="ring"></span>
+    <span class="tag mono">polaris</span>
+  </div>
+
+  <svg class="ridge" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      class="far"
+      d="M0 210 L90 170 L150 186 L240 120 L300 150 L360 132 L430 168 L520 96 L585 140 L640 128 L720 176 L800 150 L860 104 L930 142 L1010 118 L1080 160 L1150 126 L1230 172 L1310 140 L1380 160 L1440 148 L1440 320 L0 320 Z"
+    ></path>
+    <path
+      class="near"
+      d="M0 262 L70 236 L130 248 L210 200 L270 226 L340 214 L420 246 L500 222 L560 236 L650 190 L700 214 L760 206 L840 240 L930 218 L1000 230 L1090 184 L1150 212 L1220 204 L1300 236 L1380 220 L1440 232 L1440 320 L0 320 Z"
+    ></path>
+  </svg>
+
+  <div class="wrap content">
+    <h1 class="name">
+      <DecryptedText
+        client:load
+        text="astronordic"
+        animateOn="view"
+        sequential
+        revealDirection="start"
+        speed={55}
+        useOriginalCharsOnly
+      />
+    </h1>
+    <div class="foot t-stagger" data-reveal>
+      <p class="lead t-stagger-line t-stagger-line--1">
+        Desenvolvedor fullstack. Faço marketplaces, pagamentos e bots para Discord, do banco de dados ao deploy.
+      </p>
+      <div class="actions t-stagger-line t-stagger-line--2">
+        <button class="btn" type="button" data-copy={DISCORD}><DiscordIcon /> <span class="t-text-swap">Chamar no Discord</span></button>
+        <a class="btn ghost" href="#projetos">Ver produtos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --ridge: clamp(6.5rem, 17vh, 10.5rem);
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 100svh;
+    margin-top: -3.75rem;
+    padding-block: 7rem calc(var(--ridge) + 0.5rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    /* Fade the stars toward the horizon so the ridge reads against a lighter band. */
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 92%);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 55%;
+    z-index: -2;
+    background: radial-gradient(120% 70% at 50% 100%, rgb(255 255 255 / 0.07), transparent 70%);
+  }
+
+  .pole {
+    position: absolute;
+    left: 50%;
+    top: 14%;
+    z-index: -1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .ring {
+    display: block;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    animation: breathe 5s ease-in-out infinite;
+  }
+
+  .tag {
+    position: absolute;
+    left: calc(100% + 0.6rem);
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  @keyframes breathe {
+    50% {
+      scale: 1.18;
+      opacity: 0.45;
+    }
+  }
+
+  .ridge {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    width: 100%;
+    height: var(--ridge);
+  }
+
+  .far {
+    fill: #070707;
+    stroke: rgb(255 255 255 / 0.18);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .near {
+    fill: var(--black);
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .content {
+    position: relative;
+  }
+
+  .name {
+    font-stretch: 62%;
+    font-weight: 800;
+    font-size: clamp(4.5rem, 15.5vw, 15rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    margin-left: -0.04em;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .lead {
+    max-width: 34ch;
+    color: #cfcfcf;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 640px) {
+    .name {
+      font-size: 21.5vw;
+    }
+  }
+</style>
+
+<script>
+  import { bindCopyButtons } from "../scripts/discord";
+  bindCopyButtons();
+
+  // transitions.dev texts reveal: the lead and buttons rise in while the name decrypts.
+  const block = document.querySelector<HTMLElement>(".hero [data-reveal]");
+  if (block) {
+    void block.offsetHeight;
+    setTimeout(() => block.classList.add("is-shown"), 350);
+  }
+</script>

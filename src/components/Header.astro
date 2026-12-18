@@ -1,0 +1,117 @@
+---
+import { DISCORD } from "../data/projects";
+---
+
+<header class="top" data-top>
+  <div class="wrap bar">
+    <a class="mark cond" href="#inicio" aria-label="astronordic, voltar ao início">astronordic</a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Produtos</a>
+      <a href="#custodia">Custódia</a>
+      <a href="#stack">Stack</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="copy" type="button" data-copy={DISCORD}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
+        ><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"
+        ></path></svg
+      >
+      <span class="t-text-swap">Copiar Discord</span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
+  }
+
+  /* Clear over the sky, solid once the page scrolls under it. */
+  .top[data-scrolled] {
+    background: rgb(0 0 0 / 0.82);
+    backdrop-filter: blur(10px);
+    border-color: var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 3.75rem;
+  }
+
+  .mark {
+    font-size: 1.6rem;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.75rem;
+    margin-left: auto;
+  }
+
+  nav a {
+    color: var(--gray);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  nav a:hover {
+    color: var(--white);
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--white);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .copy:hover {
+    background: transparent;
+    color: var(--white);
+  }
+
+  .copy svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      display: none;
+    }
+
+    .copy {
+      margin-left: auto;
+    }
+  }
+</style>
+
+<script>
+  import { bindCopyButtons } from "../scripts/discord";
+  bindCopyButtons();
+  const bar = document.querySelector<HTMLElement>("[data-top]")!;
+  const sync = () => bar.toggleAttribute("data-scrolled", scrollY > 24);
+  addEventListener("scroll", sync, { passive: true });
+  sync();
+</script>
